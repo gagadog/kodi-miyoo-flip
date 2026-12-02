@@ -13,10 +13,16 @@ Buildroot 系统上：不 chroot、不装 Debian、不依赖 Weston/X11。
 
 ## 安装（开箱包）
 
-1. 解压 `Kodi-Miyoo-Flip-trial.zip`
+1. 解压 `Kodi-Miyoo-Flip-1.0.zip`（[Release 下载](https://github.com/gagadog/kodi-miyoo-flip/releases/latest)）
 2. 把里面的 `App` 和 `Emu` 文件夹放到 SD 卡根目录，和已有的合并
 3. 重启设备，或在主界面重新扫描
 4. App 列表 → **Kodi**；或「游戏」→ **Kodi 视频**
+
+## 截图
+
+![主界面](docs/screenshots/home.png)
+
+![1080p 硬解播放](docs/screenshots/video-1080p.png)
 
 操作：
 
