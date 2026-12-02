@@ -1,0 +1,7 @@
+{
+  "label": "Kodi",
+  "icon": "icon.png",
+  "iconsel": "icon.png",
+  "launch": "launch.sh",
+  "description": "Kodi 媒体中心 (GBM/Mali)"
+}

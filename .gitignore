@@ -1,0 +1,7 @@
+out/
+*.tar
+*.tar.gz
+*.zip
+*.img
+*.db
+*.log

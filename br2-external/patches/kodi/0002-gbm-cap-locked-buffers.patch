@@ -1,0 +1,16 @@
+Cap the retained front-buffer queue at two entries unconditionally, so at
+least one buffer is always available to EGL on Rockchip libmali, and never
+pop the only entry (avoiding back() on an empty queue).
+
+--- a/xbmc/windowing/gbm/GBMUtils.cpp
++++ b/xbmc/windowing/gbm/GBMUtils.cpp
+@@ -79,7 +79,8 @@
+ {
+   m_buffers.emplace(std::make_unique<CGBMSurfaceBuffer>(m_surface));
+ 
+-  if (!static_cast<bool>(gbm_surface_has_free_buffers(m_surface)))
++  if (m_buffers.size() > 1 &&
++      (m_buffers.size() > 2 || !static_cast<bool>(gbm_surface_has_free_buffers(m_surface))))
+   {
+     /*
+      * We want to use call_once here because we want it to be logged the first time that

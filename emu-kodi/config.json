@@ -1,0 +1,22 @@
+{
+    "label": "Kodi",
+    "label.ch.lang": "Kodi 视频",
+    "icon": "icon.png",
+    "iconsel": "icon.png",
+    "themecolor": "17B2E8",
+    "launch": "launch.sh",
+    "rompathlist": [
+        {
+            "rompath": "../../Video",
+            "imgpath": "../../Imgs/Video"
+        },
+        {
+            "rompath": "../../../../media/sdcard1/Video",
+            "imgpath": "../../../../media/sdcard1/Imgs/Video"
+        }
+    ],
+    "useswap": 1,
+    "shortname": 1,
+    "hidebios": 1,
+    "extlist": "mp4|mkv|avi|mpg|mpeg|m4v|mov|wmv|asf|rm|rmvb|ts|flv|webm|m3u|m3u8|pls|mp3|flac|wav|m4a|aac|ogg|opus|jpg|png"
+}

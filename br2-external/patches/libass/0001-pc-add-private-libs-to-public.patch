@@ -1,0 +1,18 @@
+libass's pkg-config file puts harfbuzz/fribidi/freetype into
+Requires.private.  ffmpeg's configure only uses `pkg-config --libs`
+(non-static), so `-lass` is linked without its dependencies and the
+test program fails with undefined references from libharfbuzz.
+
+Move the private libraries into the public Libs line as well.  This only
+affects the .pc file used for linking, not the runtime sonames.
+
+--- a/libass.pc.in
++++ b/libass.pc.in
+@@ -6,7 +6,7 @@
+ Version: @PACKAGE_VERSION@
+ Requires: @PKG_REQUIRES_PUBLIC@
+ Requires.private: @PKG_REQUIRES_PRIVATE@
+-Libs: -L${libdir} -lass @PKG_LIBS_PUBLIC@
++Libs: -L${libdir} -lass @PKG_LIBS_PUBLIC@ -lharfbuzz -lfribidi -lfreetype -lfontconfig
+ Libs.private: @PKG_LIBS_PRIVATE@
+ Cflags: -I${includedir}

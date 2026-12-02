@@ -1,0 +1,10 @@
+# 让 Kodi 的 ALSA 输出固定重采样到 48kHz。
+# 原因：RK817/I2S 在 96kHz 下会 TX FIFO underrun（snd_pcm_writei EPIPE），
+# 表现为画面卡住/转圈、声音断续。Kodi 的 HOME 就是 App/Kodi，所以只影响 Kodi。
+pcm.!default {
+    type plug
+    slave {
+        pcm "hw:CARD=rockchiprk817,DEV=0"
+        rate 48000
+    }
+}
